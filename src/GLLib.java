@@ -76,13 +76,13 @@ public abstract class GLLib extends javax.microedition.lcdui.Canvas implements R
 	/// Delta time between the previous frame and this one. &note valid only if GLLibConfig.useFrameDT is true.
 	public static int 			s_game_frameDT;
 		
-		/// End time of the previous frame. &note valid only if GLLibConfig.useFrameDT is true.
+	/// End time of the previous frame. &note valid only if GLLibConfig.useFrameDT is true.
 	static private long s_game_frameDTTimer;
 		
-		/// Total game execution time. &note valid only if GLLibConfig.useFrameDT is true.
+	/// Total game execution time. &note valid only if GLLibConfig.useFrameDT is true.
 	static int 			s_game_totalExecutionTime;
 		
-		/// Average fps * 100. &note valid only if GLLibConfig.useFrameDT is true.
+	/// Average fps * 100. &note valid only if GLLibConfig.useFrameDT is true.
 	static int 			s_game_FPSAverage;
 
 	/// Current frame number. Increased every frame.
@@ -96,14 +96,27 @@ public abstract class GLLib extends javax.microedition.lcdui.Canvas implements R
 
 	 /// Stores the url that will be opened in the next call to platformRequest
 	private static String                                     s_urlPlatformRequest        = null;
-		
-    static byte[] s_keyState; // PDF
-    static byte[] s_keyStateRT; // PDF
-    static int s_keyLastKeyPressUntranslatedCode; // PDF
-    static int s_keyLastKeyStates; // PDF`
-    static int s_game_keyEventIndex; // PDF
-    static int s_game_keyJustPressed; // PDF
-    static long s_game_keyPressedTime; // PDF
+	
+	/// Current key state bufferised. &note valid only if GLLibConfig.useKeyAccumulation is true. 
+    static byte[] s_keyState;
+	
+	/// RealTime key buffer. User should use s_keyState instead. &note valid only if GLLibConfig.useKeyAccumulation is true. 
+    static byte[] s_keyStateRT
+	
+	///  Untranslated value of the last keycode. Used before passing through Game_TranslateKeyCode. &note valid only if GLLibConfig.useKeyAccumulation is true. 
+    static int s_keyLastKeyPressUntranslatedCode = -9999;
+	
+	///  Last key state obtained through getKeyStates(). &note valid only if GLLibConfig.useKeyAccumulation is true and if using GameCanvas. 
+    static int s_keyLastKeyStates;
+	
+	/// Key indice of the key which had an event. -1 if no event. &note valid only if GLLibConfig.useKeyAccumulation is true. 
+    static int s_game_keyEventIndex;
+	
+	/// Key indice of the key that was just pressed. -1 if no key was just pressed. &note valid only if GLLibConfig.useKeyAccumulation is true. 
+    static int s_game_keyJustPressed;
+	
+	/// Time of the last key press. &note valid only if GLLibConfig.useKeyAccumulation is true. 
+    static long s_game_keyPressedTime;
     
 	/// Timer used to disable keys
 	private static int      s_keysDisabledTimer;
@@ -655,7 +668,7 @@ public abstract class GLLib extends javax.microedition.lcdui.Canvas implements R
     private static boolean[] s_isPointerReleasedSystem_multi;
     private static boolean[] s_isPointerDraggedSystem_multi;
 	
-//--------------------------------------------------------------------------------------------------------------------
+	//--------------------------------------------------------------------------------------------------------------------
 	/// Function to be implemented in every game.
 	/// This is where you put the code of your game. This function will be called once per frame,
 	/// You have to do the game Logic/Ai and Painting from whitin.
@@ -4143,7 +4156,6 @@ public abstract class GLLib extends javax.microedition.lcdui.Canvas implements R
         s_screenWidth = 0;
         s_screenHeight = 0;
         m_FPSLimiter = 1000 / GLLibConfig.FPSLimiter;
-        s_keyLastKeyPressUntranslatedCode = -9999;
         m_last_key_pressed = -9999;
         s_Math_intersectPoints = new int[2][2];
         Stream_readOffset = 0;
