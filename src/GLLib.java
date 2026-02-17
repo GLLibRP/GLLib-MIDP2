@@ -12,6 +12,9 @@ import javax.microedition.lcdui.*;
 //--------------------------------------------------------------------------------------------------------------------
 public abstract class GLLib extends javax.microedition.lcdui.Canvas implements Runnable
 {
+	/// GLLib : Core System.
+	/// all low level phone integration
+	
 	/// Graphics context where all rendering operation will happen. this graphic context can be changed/reseted with SetCurrentGraphics
 	///!see SetCurrentGraphics
 	static public javax.microedition.lcdui.Graphics				g 		= null;
@@ -295,7 +298,6 @@ public abstract class GLLib extends javax.microedition.lcdui.Canvas implements R
 	/// MIME type array. Stored as UTF-8.
 	static byte[][]MIME_type;
 
-	///!{
 	/// Used to store the binary data loaded, only if pack_keepLoaded=true.
 	/// This system need an index file called : 999.
 	/// Its format should be :
@@ -448,16 +450,16 @@ public abstract class GLLib extends javax.microedition.lcdui.Canvas implements R
 	//*** Vars to use when using multiple text packs in arrays
 	//*** Used when GLLibConfig.text_useMultipleTextPacks is true
 	
-	// FANDOC
+	// Strings used in the String Pool
     private static String[] s_text_strPool_strings;
 	
-	// FANDOC
+	// String IDs used in the String Pool
     private static int[] s_text_strPool_stringIds;
 	
-	// FANDOC
+	// Positions of strings used in the String Pool
     private static byte[] s_text_strPool_stringPoolPos;
 	
-	// FANDOC
+	// The current String Pool pointer
     private static int s_text_strPool_pointer;
 	
 	//array to store map between textPack ID and text_array index
